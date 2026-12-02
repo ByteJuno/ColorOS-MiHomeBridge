@@ -1,5 +1,7 @@
 # ColorOS MiHome Bridge
 
+**简体中文** | [English](README_EN.md)
+
 `0.5.0-preview`：把米家已选设备接入 ColorOS 17 **控制中心小卡片和设备空间主列表大卡片**，支持按设备能力显示开关、亮度、温度和场景快捷控制。状态由米家官方 `ControlsProviderService` 提供，完整设备控制面板继续可用。
 
 ## 使用
