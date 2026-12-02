@@ -2,11 +2,13 @@
 
 [简体中文](README.md) | **English**
 
-`0.5.0-preview`: Bridges selected Mi Home devices into ColorOS 17 **Control Center compact tiles and the My Devices (Device Space) main list large cards**, rendering toggle, brightness, temperature, and scene quick controls based on each device's capabilities. Device state is supplied by Mi Home's official `ControlsProviderService`, and the full device controls panel remains available.
+An LSPosed module that bridges selected Mi Home devices into ColorOS 17 **Control Center compact tiles and the My Devices (Device Space) main list large cards**, rendering toggle, brightness, temperature, and scene quick controls based on each device's capabilities (requires **Root + LSPosed + ColorOS 17**). Device state is supplied by Mi Home's official `ControlsProviderService`, and the full device controls panel remains available.
+
+Downloads: [GitHub Releases](https://github.com/ByteJuno/ColorOS-MiHomeBridge/releases) (current preview: `0.5.0-preview`).
 
 ## Usage
 
-1. Install `dist/ColorOS-MiHomeBridge-0.5.0-preview.apk`.
+1. Download and install the latest `ColorOS-MiHomeBridge-*.apk` from [Releases](https://github.com/ByteJuno/ColorOS-MiHomeBridge/releases) (currently `v0.5.0-preview`).
 2. Enable **ColorOS MiHome Bridge** in LSPosed and select Mi Home (`com.xiaomi.smarthome`), System UI (`com.android.systemui`), and Device Space / My Devices (`com.heytap.mydevices`) in its scope. Users upgrading from older versions must additionally check My Devices.
 3. Reboot your phone after first enabling or updating so the host processes load the new code. The module will not reboot your phone or restart SystemUI on its own.
 4. Open Mi Home and confirm you are signed in. Inside the module, open **Select Devices / Open Full Panel**, choose Mi Home, and save the devices or manual scenes you want displayed. Selections saved in `0.1.2` continue to work.
@@ -70,7 +72,7 @@ Tap **Disable and restore module changes** inside the module, wait for it to suc
 - Removes only the standalone `controls` quick tile added by this module, leaving other Quick Settings tiles intact.
 - Device Space grid sizing customized in the system edit screen is managed by the OS; the module never overwrites the full Control Center layout.
 
-`dist/ColorOS-MiHomeBridge-0.3.0-preview.apk` is kept as a fallback to the previous stable preview. Prefer using the in-app disable toggle rather than uninstalling and wiping app data just to roll back.
+To pause or roll back, prefer disabling the bridge toggle in settings rather than uninstalling and wiping app data.
 
 ## Building
 

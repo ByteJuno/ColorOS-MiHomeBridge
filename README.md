@@ -2,11 +2,13 @@
 
 **简体中文** | [English](README_EN.md)
 
-`0.5.0-preview`：把米家已选设备接入 ColorOS 17 **控制中心小卡片和设备空间主列表大卡片**，支持按设备能力显示开关、亮度、温度和场景快捷控制。状态由米家官方 `ControlsProviderService` 提供，完整设备控制面板继续可用。
+将米家已选设备接入 ColorOS 17 **控制中心小卡片与设备空间主列表大卡片**的 LSPosed 模块，支持按设备能力展示开关、亮度、温度和场景快捷控制（需要 **Root + LSPosed + ColorOS 17**）。状态由米家官方 `ControlsProviderService` 提供，完整设备控制面板继续可用。
+
+安装包下载：[GitHub Releases](https://github.com/ByteJuno/ColorOS-MiHomeBridge/releases)（当前预览版：`0.5.0-preview`）。
 
 ## 使用
 
-1. 安装 `dist/ColorOS-MiHomeBridge-0.5.0-preview.apk`。
+1. 从 [Releases](https://github.com/ByteJuno/ColorOS-MiHomeBridge/releases) 下载并安装最新的 `ColorOS-MiHomeBridge-*.apk`（当前为 `v0.5.0-preview`）。
 2. 在 LSPosed 中启用「米家控制中心桥接」，勾选米家 `com.xiaomi.smarthome`、系统界面 `com.android.systemui` 和设备空间 `com.heytap.mydevices`。旧版升级需补勾设备空间。
 3. 首次启用或更新后重启手机，让宿主加载新代码。模块不会自行重启手机或系统界面。
 4. 打开米家确认登录。在模块中打开「选择设备 / 打开完整面板」，选择米家，保存要显示的设备或手动场景。已经在 0.1.2 保存的选择可以继续使用。
@@ -70,11 +72,11 @@
 - 只删除本模块新加的 `controls` 独立入口，保留其他快捷开关。
 - 用户在系统编辑页调整的设备空间尺寸由系统保存，模块不会回写整份控制中心布局。
 
-保留 `dist/ColorOS-MiHomeBridge-0.3.0-preview.apk` 作为上一稳定预览回退材料。应优先用设置中的关闭开关停用新接入；不要为回退直接卸载并清除数据。
+如需临时停用或回退，应优先用设置中的关闭开关停用新接入，不要直接卸载并清除数据。
 
 ## 构建
 
-在 GitHub 的 **Actions → package → Run workflow** 选择 `main`，会运行测试、使用原签名构建 Release，并将 APK、源码包、SHA-256 和构建信息发布到私有仓库的 **Releases**。推送与版本对应的 `v*` 标签也会触发发包，例如 `v0.5.0-preview`。
+在 GitHub 的 **Actions → package → Run workflow** 选择 `main`，会运行测试、使用原签名构建 Release，并将 APK、源码包、SHA-256 和构建信息发布到仓库的 **Releases**。推送与版本对应的 `v*` 标签也会触发发包，例如 `v0.5.0-preview`。
 
 发包版本来自 `app/build.gradle.kts` 的 `versionName` / `versionCode`。同一个标签绑定同一提交；代码更新后发新版本时，先递增版本号。重跑同一提交会保留已发布的资产。
 
